@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V-Code — Master Coding from Zero to Hero</title>
+  <meta name="description" content="Learn C, Java, Python, HTML, CSS, and JavaScript from basic to advanced with hands-on projects and expert guidance." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Particles Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <div class="logo-icon">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">V</span>
+          <span class="logo-bracket">/&gt;</span>
+        </div>
+        <span class="logo-name">V-<span class="logo-accent">Code</span></span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#path" class="nav-link">Learning Path</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <!-- Shown when logged out -->
+        <a href="/login" class="btn btn-outline nav-auth-out" id="navLoginBtn" style="padding:8px 18px;font-size:0.875rem">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </a>
+        <a href="#courses" class="btn btn-primary nav-cta nav-auth-out" id="navStartBtn">Start Learning</a>
+        <!-- Shown when logged in -->
+        <a href="/dashboard" class="btn btn-outline nav-auth-in" id="navDashBtn" style="padding:8px 18px;font-size:0.875rem;display:none">
+          <i class="fas fa-th-large"></i> Dashboard
+        </a>
+        <div class="nav-avatar nav-auth-in" id="navAvatar" onclick="window.location='/dashboard'" style="display:none" title="My Dashboard"></div>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-star"></i>
+        <span>Rated #1 Coding Platform 2025</span>
+      </div>
+      <h1 class="hero-title">
+        Master <span class="gradient-text">Coding</span><br/>
+        from <span class="gradient-text-2">Zero to Hero</span>
+      </h1>
+      <p class="hero-subtitle">
+        Learn C, Java, Python, HTML, CSS & JavaScript with step-by-step lessons,
+        real code examples, and hands-on projects. No prior experience needed.
+      </p>
+      <div class="hero-actions">
+        <a href="#courses" class="btn btn-primary btn-large">
+          <i class="fas fa-rocket"></i> Start For Free
+        </a>
+        <a href="#features" class="btn btn-outline btn-large">
+          <i class="fas fa-play-circle"></i> How It Works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-value" data-target="25000">0</span><span>+</span>
+          <span class="stat-label">Students</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-value" data-target="6">0</span>
+          <span class="stat-label">Courses</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-value" data-target="317">0</span><span>+</span>
+          <span class="stat-label">Lessons</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-value">4.9</span>
+          <span class="stat-label"><i class="fas fa-star" style="color:#fbbf24"></i> Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="terminal-title">codelearn_pro.py</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line"><span class="t-keyword">class</span> <span class="t-class">Developer</span>:</div>
+          <div class="terminal-line indent"><span class="t-keyword">def</span> <span class="t-func">__init__</span>(<span class="t-param">self</span>, name):</div>
+          <div class="terminal-line indent2"><span class="t-param">self</span>.name = name</div>
+          <div class="terminal-line indent2"><span class="t-param">self</span>.skills = []</div>
+          <div class="terminal-line indent2"><span class="t-param">self</span>.level = <span class="t-string">"Beginner"</span></div>
+          <div class="terminal-line">&nbsp;</div>
+          <div class="terminal-line indent"><span class="t-keyword">def</span> <span class="t-func">learn</span>(<span class="t-param">self</span>, skill):</div>
+          <div class="terminal-line indent2"><span class="t-param">self</span>.skills.append(skill)</div>
+          <div class="terminal-line indent2"><span class="t-keyword">if</span> len(<span class="t-param">self</span>.skills) &gt;= <span class="t-num">6</span>:</div>
+          <div class="terminal-line indent3"><span class="t-param">self</span>.level = <span class="t-string">"Pro"</span></div>
+          <div class="terminal-line">&nbsp;</div>
+          <div class="terminal-line"><span class="t-comment"># Start your journey 🚀</span></div>
+          <div class="terminal-line">me = <span class="t-class">Developer</span>(<span class="t-string">"You"</span>)</div>
+          <div class="terminal-line"><span class="t-keyword">for</span> lang <span class="t-keyword">in</span> [<span class="t-string">"C"</span>, <span class="t-string">"Java"</span>, <span class="t-string">"Python"</span>,</div>
+          <div class="terminal-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-string">"HTML"</span>, <span class="t-string">"CSS"</span>, <span class="t-string">"JS"</span>]:</div>
+          <div class="terminal-line indent">me.learn(lang)</div>
+          <div class="terminal-line"><span class="t-func">print</span>(me.level) <span class="t-comment"># Pro!</span> <span class="terminal-cursor"></span></div>
+        </div>
+      </div>
+
+      <!-- Floating language badges -->
+      <div class="lang-badge badge-c">C</div>
+      <div class="lang-badge badge-java"><i class="fab fa-java"></i></div>
+      <div class="lang-badge badge-python">Py</div>
+      <div class="lang-badge badge-html">HTML</div>
+      <div class="lang-badge badge-css">CSS</div>
+      <div class="lang-badge badge-js">JS</div>
+    </div>
+  </section>
+
+  <!-- TRUSTED BY SECTION -->
+  <section class="trusted">
+    <div class="container">
+      <p class="trusted-text">Trusted by students from top universities worldwide</p>
+      <div class="trusted-logos">
+        <span class="uni-badge"><i class="fas fa-university"></i> MIT</span>
+        <span class="uni-badge"><i class="fas fa-university"></i> Stanford</span>
+        <span class="uni-badge"><i class="fas fa-university"></i> Harvard</span>
+        <span class="uni-badge"><i class="fas fa-university"></i> Oxford</span>
+        <span class="uni-badge"><i class="fas fa-university"></i> IIT</span>
+        <span class="uni-badge"><i class="fas fa-university"></i> ETH Zurich</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES SECTION -->
+  <section class="courses" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Our Curriculum</div>
+        <h2 class="section-title">Choose Your <span class="gradient-text">Learning Path</span></h2>
+        <p class="section-subtitle">Six carefully designed courses to take you from complete beginner to professional developer. Each course includes theory, practice, and real projects.</p>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid">
+        <!-- Cards injected by JS -->
+        <div class="courses-loading">
+          <i class="fas fa-spinner fa-spin"></i> Loading courses...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Why V-Code</div>
+        <h2 class="section-title">Everything You Need to <span class="gradient-text">Succeed</span></h2>
+        <p class="section-subtitle">We've built the most comprehensive learning experience for aspiring developers.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #6c63ff, #a89cff);">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Interactive Code Editor</h3>
+          <p>Write and run code directly in your browser. No setup required. Instant feedback on every exercise.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #ff6584, #ff9a9a);">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <h3>Structured Curriculum</h3>
+          <p>From absolute beginner to advanced professional. Each lesson builds perfectly on the previous one.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+            <i class="fas fa-project-diagram"></i>
+          </div>
+          <h3>Real-World Projects</h3>
+          <p>Apply your knowledge by building actual applications. Create a portfolio that impresses employers.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #f7df1e, #f0a500);">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <h3>Certificates & Badges</h3>
+          <p>Earn verified certificates upon course completion. Share achievements on LinkedIn and GitHub.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #38b2f5, #0061d5);">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Community Support</h3>
+          <p>Join 25,000+ learners in our Discord community. Get help, share projects, find mentors.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #e34f26, #f7734f);">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Learn Anywhere</h3>
+          <p>Access all content on desktop, tablet or mobile. Download lessons for offline learning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING PATH SECTION -->
+  <section class="learning-path" id="path">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Your Roadmap</div>
+        <h2 class="section-title">A Clear <span class="gradient-text">Learning Journey</span></h2>
+        <p class="section-subtitle">Every course is structured into three progressive levels. Master each level before moving to the next.</p>
+      </div>
+
+      <div class="path-container">
+        <div class="path-level reveal">
+          <div class="path-badge beginner">01</div>
+          <div class="path-content">
+            <div class="path-header">
+              <span class="path-tag beginner-tag">Beginner</span>
+              <h3>Foundation & Syntax</h3>
+            </div>
+            <p>Start with the basics: variables, data types, control flow, functions, and core language syntax. You'll write your first working programs quickly.</p>
+            <ul class="path-list">
+              <li><i class="fas fa-check-circle"></i> Core syntax and concepts</li>
+              <li><i class="fas fa-check-circle"></i> Simple algorithms</li>
+              <li><i class="fas fa-check-circle"></i> Basic I/O and data handling</li>
+              <li><i class="fas fa-check-circle"></i> Mini projects to practice</li>
+            </ul>
+            <div class="path-duration"><i class="fas fa-clock"></i> 2–3 weeks per language</div>
+          </div>
+        </div>
+
+        <div class="path-connector"><i class="fas fa-arrow-down"></i></div>
+
+        <div class="path-level reveal">
+          <div class="path-badge intermediate">02</div>
+          <div class="path-content">
+            <div class="path-header">
+              <span class="path-tag intermediate-tag">Intermediate</span>
+              <h3>Deep Dive & Problem Solving</h3>
+            </div>
+            <p>Go deeper: OOP, data structures, APIs, design patterns, and best practices. Start solving real problems and building meaningful applications.</p>
+            <ul class="path-list">
+              <li><i class="fas fa-check-circle"></i> Object-oriented programming</li>
+              <li><i class="fas fa-check-circle"></i> Data structures and algorithms</li>
+              <li><i class="fas fa-check-circle"></i> Working with APIs & databases</li>
+              <li><i class="fas fa-check-circle"></i> Real project development</li>
+            </ul>
+            <div class="path-duration"><i class="fas fa-clock"></i> 3–4 weeks per language</div>
+          </div>
+        </div>
+
+        <div class="path-connector"><i class="fas fa-arrow-down"></i></div>
+
+        <div class="path-level reveal">
+          <div class="path-badge advanced">03</div>
+          <div class="path-content">
+            <div class="path-header">
+              <span class="path-tag advanced-tag">Advanced</span>
+              <h3>Professional & Industry-Ready</h3>
+            </div>
+            <p>Master advanced topics: performance optimization, security, system design, testing, and deployment. Build production-grade applications.</p>
+            <ul class="path-list">
+              <li><i class="fas fa-check-circle"></i> Advanced patterns & architecture</li>
+              <li><i class="fas fa-check-circle"></i> Performance & optimization</li>
+              <li><i class="fas fa-check-circle"></i> Testing & deployment</li>
+              <li><i class="fas fa-check-circle"></i> Portfolio-worthy capstone project</li>
+            </ul>
+            <div class="path-duration"><i class="fas fa-clock"></i> 3–5 weeks per language</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODE PREVIEW SECTION -->
+  <section class="code-preview-section">
+    <div class="container">
+      <div class="code-preview-wrapper">
+        <div class="code-preview-info reveal">
+          <div class="section-badge">Interactive Learning</div>
+          <h2>Write Real Code.<br /><span class="gradient-text">Right in Your Browser.</span></h2>
+          <p>Every lesson includes runnable code examples. Modify them, break them, fix them — that's how you truly learn to code.</p>
+          <div class="preview-features">
+            <div class="pf-item"><i class="fas fa-bolt"></i> Instant execution</div>
+            <div class="pf-item"><i class="fas fa-palette"></i> Syntax highlighting</div>
+            <div class="pf-item"><i class="fas fa-undo"></i> Reset & try again</div>
+            <div class="pf-item"><i class="fas fa-save"></i> Save your snippets</div>
+          </div>
+          <a href="#courses" class="btn btn-primary">Try It Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="code-preview-editor reveal">
+          <div class="editor-tabs">
+            <button class="editor-tab active" data-lang="python">Python</button>
+            <button class="editor-tab" data-lang="javascript">JavaScript</button>
+            <button class="editor-tab" data-lang="c">C</button>
+          </div>
+          <div class="editor-body">
+            <pre id="previewCode" class="editor-code">
+<span class="t-comment"># Python: Fibonacci sequence</span>
+<span class="t-keyword">def</span> <span class="t-func">fibonacci</span>(n):
+    <span class="t-string">"""Generate n Fibonacci numbers"""</span>
+    a, b = <span class="t-num">0</span>, <span class="t-num">1</span>
+    result = []
+    <span class="t-keyword">for</span> _ <span class="t-keyword">in</span> <span class="t-func">range</span>(n):
+        result.append(a)
+        a, b = b, a + b
+    <span class="t-keyword">return</span> result
+
+<span class="t-comment"># Test it</span>
+fib = fibonacci(<span class="t-num">10</span>)
+<span class="t-func">print</span>(<span class="t-string">f"Fibonacci: {fib}"</span>)
+<span class="t-func">print</span>(<span class="t-string">f"Sum: {sum(fib)}"</span>)
+            </pre>
+            <div class="editor-output">
+              <div class="output-header"><i class="fas fa-terminal"></i> Output</div>
+              <div class="output-content">Fibonacci: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]<br/>Sum: 88</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Success Stories</div>
+        <h2 class="section-title">Students Who <span class="gradient-text">Transformed</span> Their Careers</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"I went from zero coding knowledge to landing a junior developer job in 8 months. The Python and JavaScript courses were absolutely incredible. The progression feels natural and the code examples are very practical."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #6c63ff, #a89cff);">
+              <span>AS</span>
+            </div>
+            <div class="author-info">
+              <strong>Aisha Sharma</strong>
+              <span>Junior Developer @ TechCorp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal featured-testimonial">
+          <div class="testimonial-badge"><i class="fas fa-crown"></i> Top Review</div>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"The C programming course finally made pointers click for me after years of confusion! The way concepts are built up gradually with real examples is genius. Now I'm studying CS at university with confidence."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #ff6584, #ff9a9a);">
+              <span>MK</span>
+            </div>
+            <div class="author-info">
+              <strong>Marcus Klein</strong>
+              <span>CS Student, TU Berlin</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"The HTML+CSS+JS trio changed everything for me. I built my first website after just 2 weeks and now I freelance full-time. V-Code is literally the best investment I've ever made."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+              <span>PL</span>
+            </div>
+            <div class="author-info">
+              <strong>Priya Lal</strong>
+              <span>Freelance Web Developer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="container">
+      <div class="cta-content reveal">
+        <h2>Ready to Start Your<br /><span class="gradient-text">Coding Journey?</span></h2>
+        <p>Join 25,000+ learners who are already building amazing things. Your first lesson is free.</p>
+        <div class="cta-actions">
+          <a href="#courses" class="btn btn-primary btn-large btn-glow">
+            <i class="fas fa-rocket"></i> Get Started — It's Free
+          </a>
+          <div class="cta-note"><i class="fas fa-shield-alt"></i> No credit card required</div>
+        </div>
+        <div class="cta-languages">
+          <span>Learn:</span>
+          <span class="cta-lang" style="color:#00bcd4">C</span>
+          <span class="cta-sep">•</span>
+          <span class="cta-lang" style="color:#f44336">Java</span>
+          <span class="cta-sep">•</span>
+          <span class="cta-lang" style="color:#3776ab">Python</span>
+          <span class="cta-sep">•</span>
+          <span class="cta-lang" style="color:#e34f26">HTML</span>
+          <span class="cta-sep">•</span>
+          <span class="cta-lang" style="color:#264de4">CSS</span>
+          <span class="cta-sep">•</span>
+          <span class="cta-lang" style="color:#f7df1e">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="logo-icon small">
+              <span class="logo-bracket">&lt;</span>
+              <span class="logo-text">V</span>
+              <span class="logo-bracket">/&gt;</span>
+            </div>
+            <span class="logo-name">V-<span class="logo-accent">Code</span></span>
+          </div>
+          <p>Master programming with structured courses, real code examples, and a supportive community.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" aria-label="Discord"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Courses</h4>
+          <ul>
+            <li><a href="/course?id=c">C Programming</a></li>
+            <li><a href="/course?id=java">Java</a></li>
+            <li><a href="/course?id=python">Python</a></li>
+            <li><a href="/course?id=html">HTML5</a></li>
+            <li><a href="/course?id=css">CSS3</a></li>
+            <li><a href="/course?id=javascript">JavaScript</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Code Playground</a></li>
+            <li><a href="#">Cheat Sheets</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Community</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 V-Code. Built with <i class="fas fa-heart" style="color:#ff6584"></i> for learners worldwide.</p>
+        <p class="footer-tech">Powered by <strong>Node.js</strong> · <strong>Express</strong> · <strong>Vanilla JS</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Navbar auth state
+    (function () {
+      const user = JSON.parse(localStorage.getItem('cl-user') || 'null');
+      const token = localStorage.getItem('cl-token');
+      if (user && token) {
+        document.querySelectorAll('.nav-auth-out').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.nav-auth-in').forEach(el => el.style.display = 'flex');
+        const av = document.getElementById('navAvatar');
+        if (av) {
+          const initials = user.name.split(' ').map(p => p[0]).join('').slice(0,2).toUpperCase();
+          av.textContent = initials;
+          av.style.background = user.avatar || 'linear-gradient(135deg,#6c63ff,#a89cff)';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

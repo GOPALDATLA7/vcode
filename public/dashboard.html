@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — V-Code</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="db-body">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="db-sidebar" id="dbSidebar">
+    <div class="db-sidebar-top">
+      <a href="/" class="db-logo">
+        <div class="logo-icon small"><span class="logo-bracket">&lt;</span><span class="logo-text">V</span><span class="logo-bracket">/&gt;</span></div>
+        <span class="logo-name">V-<span class="logo-accent">Code</span></span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- User mini card -->
+    <div class="db-user-mini" id="sidebarUser">
+      <div class="db-avatar sm" id="sidebarAvatar">?</div>
+      <div class="db-user-mini-info">
+        <strong id="sidebarName">Loading...</strong>
+        <span id="sidebarLevel">Level 1 · Newcomer</span>
+      </div>
+    </div>
+
+    <!-- Nav links -->
+    <nav class="db-nav">
+      <a href="#overview"     class="db-nav-link active" data-section="overview">
+        <i class="fas fa-th-large"></i> <span>Overview</span>
+      </a>
+      <a href="#courses"      class="db-nav-link" data-section="courses">
+        <i class="fas fa-book-open"></i> <span>My Courses</span>
+      </a>
+      <a href="#achievements" class="db-nav-link" data-section="achievements">
+        <i class="fas fa-trophy"></i> <span>Achievements</span>
+        <span class="db-nav-badge" id="newAchBadge" hidden>!</span>
+      </a>
+      <a href="#activity"     class="db-nav-link" data-section="activity">
+        <i class="fas fa-history"></i> <span>Activity</span>
+      </a>
+      <a href="#profile"      class="db-nav-link" data-section="profile">
+        <i class="fas fa-user-circle"></i> <span>Profile</span>
+      </a>
+    </nav>
+
+    <div class="db-sidebar-footer">
+      <a href="/" class="db-nav-link"><i class="fas fa-home"></i> <span>Home</span></a>
+      <button class="db-nav-link logout-btn" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile -->
+  <div class="db-overlay" id="dbOverlay"></div>
+
+  <!-- ── MAIN ── -->
+  <div class="db-main">
+
+    <!-- Top bar -->
+    <header class="db-topbar">
+      <button class="db-hamburger" id="dbHamburger"><i class="fas fa-bars"></i></button>
+      <div class="db-topbar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search courses..." id="courseSearch" />
+      </div>
+      <div class="db-topbar-right">
+        <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+        <a href="/#courses" class="btn btn-primary" style="padding:8px 18px;font-size:0.85rem">
+          <i class="fas fa-plus"></i> Browse Courses
+        </a>
+        <div class="db-topbar-avatar" id="topbarAvatar" title="My Profile">?</div>
+      </div>
+    </header>
+
+    <!-- ════════════════════════════════════
+         SECTION: OVERVIEW
+    ════════════════════════════════════ -->
+    <section class="db-section active" id="overview">
+
+      <!-- Welcome banner -->
+      <div class="db-welcome-banner" id="welcomeBanner">
+        <div class="db-welcome-text">
+          <p class="db-greeting" id="greetingText">Good morning! 👋</p>
+          <h2 id="welcomeName">Welcome back!</h2>
+          <p class="db-welcome-sub" id="welcomeSub">Keep going — consistency is the key to mastery.</p>
+        </div>
+        <div class="db-welcome-xp">
+          <div class="xp-ring-wrap">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="6"/>
+              <circle id="xpRing" cx="40" cy="40" r="34" fill="none" stroke="#fbbf24"
+                stroke-width="6" stroke-dasharray="214" stroke-dashoffset="214"
+                stroke-linecap="round" transform="rotate(-90 40 40)"/>
+            </svg>
+            <div class="xp-ring-label">
+              <span id="xpVal">0</span>
+              <small>XP</small>
+            </div>
+          </div>
+          <div>
+            <div class="xp-level-label" id="xpLevelLabel">Level 1</div>
+            <div class="xp-next" id="xpNext">0 XP to Level 2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="db-stats-grid">
+        <div class="db-stat-card">
+          <div class="db-stat-icon" style="background:linear-gradient(135deg,#6c63ff,#a89cff)">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="db-stat-info">
+            <span class="db-stat-value" id="statXP">0</span>
+            <span class="db-stat-label">Total XP Earned</span>
+          </div>
+        </div>
+        <div class="db-stat-card">
+          <div class="db-stat-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="db-stat-info">
+            <span class="db-stat-value" id="statLessons">0</span>
+            <span class="db-stat-label">Lessons Completed</span>
+          </div>
+        </div>
+        <div class="db-stat-card">
+          <div class="db-stat-icon" style="background:linear-gradient(135deg,#ff6584,#ff9a9a)">
+            <i class="fas fa-fire"></i>
+          </div>
+          <div class="db-stat-info">
+            <span class="db-stat-value" id="statStreak">0</span>
+            <span class="db-stat-label">Day Streak 🔥</span>
+          </div>
+        </div>
+        <div class="db-stat-card">
+          <div class="db-stat-icon" style="background:linear-gradient(135deg,#38b2f5,#0061d5)">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="db-stat-info">
+            <span class="db-stat-value" id="statCourses">0</span>
+            <span class="db-stat-label">Courses Started</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue learning -->
+      <div class="db-card">
+        <div class="db-card-header">
+          <h3><i class="fas fa-play-circle"></i> Continue Learning</h3>
+          <a href="/#courses" class="db-link">View all <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="db-continue-grid" id="continueGrid">
+          <div class="db-empty-state">
+            <i class="fas fa-book-open"></i>
+            <p>You haven't started any course yet.</p>
+            <a href="/#courses" class="btn btn-primary" style="margin-top:12px">Browse Courses</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent achievements preview -->
+      <div class="db-card">
+        <div class="db-card-header">
+          <h3><i class="fas fa-medal"></i> Recent Achievements</h3>
+          <button class="db-link" onclick="switchSection('achievements')">See all <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="db-recent-achievements" id="recentAchievements">
+          <p style="color:var(--text-muted);font-size:.9rem">Complete lessons to unlock achievements!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: MY COURSES
+    ════════════════════════════════════ -->
+    <section class="db-section" id="courses">
+      <div class="db-section-header">
+        <h2><i class="fas fa-book-open"></i> My Courses</h2>
+        <p>Track your progress across all enrolled courses.</p>
+      </div>
+      <div class="db-courses-grid" id="dbCoursesGrid">
+        <div class="db-loading"><i class="fas fa-spinner fa-spin"></i> Loading courses...</div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: ACHIEVEMENTS
+    ════════════════════════════════════ -->
+    <section class="db-section" id="achievements">
+      <div class="db-section-header">
+        <h2><i class="fas fa-trophy"></i> Achievements</h2>
+        <p>Earn badges by completing lessons, maintaining streaks, and finishing courses.</p>
+      </div>
+      <div class="db-achievements-grid" id="achievementsGrid">
+        <div class="db-loading"><i class="fas fa-spinner fa-spin"></i></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: ACTIVITY
+    ════════════════════════════════════ -->
+    <section class="db-section" id="activity">
+      <div class="db-section-header">
+        <h2><i class="fas fa-history"></i> Learning Activity</h2>
+        <p>Your recent lesson completions and milestones.</p>
+      </div>
+      <div class="db-card">
+        <div class="activity-feed" id="activityFeed">
+          <div class="db-empty-state">
+            <i class="fas fa-history"></i>
+            <p>No activity yet — start a lesson to see it here!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: PROFILE
+    ════════════════════════════════════ -->
+    <section class="db-section" id="profile">
+      <div class="db-section-header">
+        <h2><i class="fas fa-user-circle"></i> My Profile</h2>
+        <p>Manage your personal information and preferences.</p>
+      </div>
+      <div class="db-profile-layout">
+        <div class="db-card profile-card">
+          <div class="profile-avatar-section">
+            <div class="db-avatar lg" id="profileAvatar">?</div>
+            <div>
+              <h3 id="profileName">Loading...</h3>
+              <p id="profileEmail" style="color:var(--text-muted);font-size:.9rem"></p>
+              <span class="profile-level-badge" id="profileLevelBadge">Newcomer</span>
+            </div>
+          </div>
+          <div class="profile-details">
+            <div class="profile-detail-row"><i class="fas fa-calendar-alt"></i><span>Joined:</span><strong id="profileJoined">—</strong></div>
+            <div class="profile-detail-row"><i class="fas fa-bullseye"></i><span>Goal:</span><strong id="profileGoal">—</strong></div>
+            <div class="profile-detail-row"><i class="fas fa-fire"></i><span>Current Streak:</span><strong id="profileStreak">0 days</strong></div>
+            <div class="profile-detail-row"><i class="fas fa-bolt"></i><span>Total XP:</span><strong id="profileXP">0 XP</strong></div>
+          </div>
+        </div>
+
+        <div class="db-card">
+          <div class="db-card-header"><h3><i class="fas fa-edit"></i> Edit Profile</h3></div>
+          <form class="profile-form" id="profileForm">
+            <div class="form-group">
+              <label>Full Name</label>
+              <div class="input-wrapper">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" id="editName" placeholder="Your full name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Learning Goal</label>
+              <div class="input-wrapper">
+                <i class="fas fa-bullseye input-icon"></i>
+                <select id="editGoal">
+                  <option>All languages</option>
+                  <option>Web Development</option>
+                  <option>Python & AI/ML</option>
+                  <option>Systems Programming</option>
+                  <option>Java & Android</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Save Changes
+            </button>
+            <div class="profile-save-msg" id="profileSaveMsg" hidden>
+              <i class="fas fa-check-circle"></i> Profile updated!
+            </div>
+          </form>
+        </div>
+
+        <!-- Danger zone -->
+        <div class="db-card danger-card">
+          <div class="db-card-header"><h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3></div>
+          <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:16px">
+            Resetting your progress cannot be undone. All completed lessons will be lost.
+          </p>
+          <button class="btn btn-danger" id="resetProgressBtn">
+            <i class="fas fa-trash"></i> Reset All Progress
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /db-main -->
+
+  <!-- Confirm reset modal -->
+  <div class="modal-overlay" id="resetModal">
+    <div class="modal" style="max-width:420px">
+      <div class="modal-header" style="padding:24px">
+        <h3>Reset All Progress?</h3>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary);margin-bottom:20px">This will permanently erase all completed lessons and XP. This action cannot be undone.</p>
+        <div style="display:flex;gap:12px;justify-content:flex-end">
+          <button class="btn btn-outline" onclick="closeResetModal()">Cancel</button>
+          <button class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

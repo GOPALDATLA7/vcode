@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course — V-Code</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/course.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <div class="logo-icon">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">V</span>
+          <span class="logo-bracket">/&gt;</span>
+        </div>
+        <span class="logo-name">V-<span class="logo-accent">Code</span></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#courses" class="nav-link">All Courses</a>
+        <a href="/#features" class="nav-link">Features</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="/#courses" class="btn btn-outline" style="padding:8px 18px;font-size:0.85rem;">
+          <i class="fas fa-arrow-left"></i> Back
+        </a>
+        <a href="/dashboard" class="nav-auth-in" id="navDashBtn"
+           style="display:none;padding:8px 18px;font-size:0.85rem;border-radius:50px;border:1px solid var(--border);color:var(--text-secondary);align-items:center;gap:6px;">
+          <i class="fas fa-th-large"></i> Dashboard
+        </a>
+        <div class="nav-avatar nav-auth-in" id="navAvatar" onclick="window.location='/dashboard'"
+             style="display:none" title="My Dashboard"></div>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- COURSE HERO -->
+  <div class="course-hero" id="courseHero">
+    <div class="course-hero-bg" id="courseHeroBg"></div>
+    <div class="container">
+      <div class="course-hero-content">
+        <div class="course-breadcrumb">
+          <a href="/">Home</a>
+          <i class="fas fa-chevron-right"></i>
+          <a href="/#courses">Courses</a>
+          <i class="fas fa-chevron-right"></i>
+          <span id="breadcrumbName">Loading...</span>
+        </div>
+
+        <div class="course-hero-main">
+          <div class="course-hero-logo" id="heroLogo">?</div>
+          <div class="course-hero-info">
+            <div class="course-hero-tags" id="heroTags"></div>
+            <h1 class="course-hero-title" id="heroTitle">Loading Course...</h1>
+            <p class="course-hero-desc" id="heroDesc">Please wait while we load the course content.</p>
+            <div class="course-hero-meta" id="heroMeta"></div>
+            <div class="course-hero-actions">
+              <button class="btn btn-primary btn-large" id="heroStartBtn">
+                <i class="fas fa-rocket"></i> Start Learning
+              </button>
+              <div class="course-rating">
+                <div class="stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+                <span id="heroRating">4.9</span>
+                <span class="rating-count" id="heroStudents"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSE BODY -->
+  <div class="course-body">
+    <!-- Mobile sidebar toggle -->
+    <button class="course-sidebar-toggle" id="courseSidebarToggle" aria-label="Toggle sidebar">
+      <i class="fas fa-bars"></i> Course Menu
+    </button>
+    <div class="course-sidebar-overlay" id="courseSidebarOverlay" onclick="closeSidebar()"></div>
+
+    <div class="container">
+      <div class="course-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="course-sidebar" id="courseSidebar">
+          <div class="sidebar-card progress-card">
+            <h4><i class="fas fa-chart-line"></i> Your Progress</h4>
+            <div class="progress-ring-wrapper">
+              <svg class="progress-ring" width="100" height="100" viewBox="0 0 100 100">
+                <circle class="ring-bg" cx="50" cy="50" r="42" stroke-width="8" fill="none"/>
+                <circle class="ring-fill" id="progressRing" cx="50" cy="50" r="42"
+                  stroke-width="8" fill="none" stroke-dasharray="264" stroke-dashoffset="264"/>
+              </svg>
+              <div class="ring-label">
+                <span id="progressPct">0%</span>
+                <small>Complete</small>
+              </div>
+            </div>
+            <div class="progress-info">
+              <span id="progressLessons">0 of 0 lessons done</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="scrollToLesson()">
+              <i class="fas fa-play"></i> Continue
+            </button>
+          </div>
+
+          <div class="sidebar-card">
+            <h4><i class="fas fa-info-circle"></i> Course Info</h4>
+            <div class="sidebar-info-list" id="sidebarInfo">
+              <div class="info-item"><i class="fas fa-book-open"></i><span>Loading...</span></div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h4><i class="fas fa-layer-group"></i> Difficulty</h4>
+            <div class="level-selector">
+              <button class="level-btn active" data-level="beginner">
+                <i class="fas fa-seedling"></i> Beginner
+              </button>
+              <button class="level-btn" data-level="intermediate">
+                <i class="fas fa-fire"></i> Intermediate
+              </button>
+              <button class="level-btn" data-level="advanced">
+                <i class="fas fa-bolt"></i> Advanced
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="course-main">
+          <!-- OVERVIEW -->
+          <section class="course-section" id="overviewSection">
+            <h2 class="course-section-title">
+              <i class="fas fa-compass"></i> Course Overview
+            </h2>
+            <div id="overviewContent">
+              <div class="skeleton-block"></div>
+            </div>
+          </section>
+
+          <!-- CURRICULUM -->
+          <section class="course-section" id="curriculumSection">
+            <h2 class="course-section-title">
+              <i class="fas fa-list-ul"></i> Curriculum
+              <span class="curriculum-filter-label">Showing: <span id="levelLabel">Beginner</span></span>
+            </h2>
+            <div id="curriculumContent">
+              <div class="skeleton-block"></div>
+              <div class="skeleton-block"></div>
+            </div>
+          </section>
+
+          <!-- CODE EXAMPLES -->
+          <section class="course-section" id="codeSection">
+            <h2 class="course-section-title">
+              <i class="fas fa-code"></i> Code Examples
+            </h2>
+            <div class="code-examples-container" id="codeExamples">
+              <div class="skeleton-block"></div>
+            </div>
+          </section>
+
+          <!-- QUIZ SECTION -->
+          <section class="course-section" id="quizSection">
+            <h2 class="course-section-title">
+              <i class="fas fa-brain"></i> Quick Quiz
+            </h2>
+            <div class="quiz-container" id="quizContainer">
+              <div class="quiz-card">
+                <div class="quiz-progress-bar">
+                  <div class="quiz-progress-fill" id="quizProgress"></div>
+                </div>
+                <div class="quiz-question" id="quizQuestion">Loading quiz...</div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div class="quiz-controls">
+                  <button class="btn btn-outline" id="quizPrev" onclick="quizNav(-1)" disabled>
+                    <i class="fas fa-arrow-left"></i> Prev
+                  </button>
+                  <span class="quiz-counter" id="quizCounter">1/4</span>
+                  <button class="btn btn-primary" id="quizNext" onclick="quizNav(1)" disabled>
+                    Next <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN LESSON VIEWER -->
+  <div class="lesson-viewer" id="lessonViewer">
+
+    <!-- Top bar -->
+    <div class="lv-topbar">
+      <div class="lv-topbar-left">
+        <button class="lv-close" onclick="closeLessonModal()">
+          <i class="fas fa-arrow-left"></i> Back to Course
+        </button>
+        <div class="lv-topbar-title" id="modalTitle">Lesson</div>
+      </div>
+      <div class="lv-topbar-right">
+        <span class="lv-duration" id="modalDuration"></span>
+        <button class="btn btn-primary lv-complete-btn" onclick="markLessonDone()" id="lvCompleteBtn">
+          <i class="fas fa-check"></i> Mark Complete
+        </button>
+      </div>
+    </div>
+
+    <!-- Body: two-column on desktop, stacked on mobile -->
+    <div class="lv-body">
+
+      <!-- Left: Notes -->
+      <div class="lv-notes-col">
+        <div class="lv-section-label"><i class="fas fa-book-open"></i> Lesson Notes</div>
+        <div class="lv-notes-content" id="modalNotesBody2"></div>
+      </div>
+
+      <!-- Right: Code Examples -->
+      <div class="lv-code-col">
+        <div class="lv-section-label">
+          <span><i class="fas fa-code"></i> Code Examples</span>
+        </div>
+        <div class="lv-code-scroll" id="lv-code-col-inner"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER MINIMAL -->
+  <footer class="footer" style="padding:40px 0 30px">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 V-Code. Keep learning, keep building.</p>
+        <p class="footer-tech">Powered by <strong>Node.js</strong> · <strong>Express</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/course.js"></script>
+  <script>
+    (function () {
+      const user  = JSON.parse(localStorage.getItem('cl-user') || 'null');
+      const token = localStorage.getItem('cl-token');
+      if (user && token) {
+        document.querySelectorAll('.nav-auth-in').forEach(el => el.style.display = 'flex');
+        const av = document.getElementById('navAvatar');
+        if (av) {
+          av.textContent = user.name.split(' ').map(p => p[0]).join('').slice(0,2).toUpperCase();
+          av.style.background = user.avatar || 'linear-gradient(135deg,#6c63ff,#a89cff)';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

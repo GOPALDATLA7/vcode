@@ -1,0 +1,34 @@
+[
+  {
+    "id": "u_1778855207656_2dnqx",
+    "name": "Test User",
+    "email": "test@demo.com",
+    "password": "$2a$10$XDiSqEXfGZCw4txhPVQlk.J15oi7hYxG.5YgZRBcQBh.DMfHNZIc2",
+    "goal": "All languages",
+    "avatar": "linear-gradient(135deg,#00bcd4,#006064)",
+    "joinedAt": "2026-05-15T14:26:47.656Z",
+    "lastLogin": "2026-05-15T14:26:55.739Z",
+    "progress": {},
+    "activity": [],
+    "streak": {
+      "count": 1,
+      "lastDate": "2026-05-15"
+    }
+  },
+  {
+    "id": "u_1778855660808_2gxpl",
+    "name": "Gopal",
+    "email": "gopaldatla7@gmail.com",
+    "password": "$2a$10$KmDyLyt5rb781QoDlBYIHeHwSqvmeC8NDuluAcyKRVidl90i.i.NC",
+    "goal": "All languages",
+    "avatar": "linear-gradient(135deg,#ff6584,#ff9a9a)",
+    "joinedAt": "2026-05-15T14:34:20.808Z",
+    "lastLogin": "2026-05-16T04:29:23.245Z",
+    "progress": {},
+    "activity": [],
+    "streak": {
+      "count": 2,
+      "lastDate": "2026-05-16"
+    }
+  }
+]
